@@ -1,0 +1,12 @@
+{
+  "engine_version": "2026.09.18.01",
+  "files": {
+    "bootstrap.py": "841e6bb1df5f0e1604088214049b3797e008db63ce52b9d6baf4b88e45086192",
+    "check-staleness.py": "a9fd6c916c54f47c9b4b7e1e6c2c55bbcf40aa967fa07037a7d0e89a12f47bbb",
+    "hook-session-start.py": "7302a52d4d51aee45733604ff93a38a80a2b8169205389f9119423cf792bb3ac",
+    "hook-stop.py": "0b36eaa8691dc829a295661f26e102b6586aff61cc999943f83e7b7bff0e1018",
+    "install-hooks.py": "75cf98f31c4a4c60bd94067b6b8ef03bad2901f0779e4ea7ba2e896fadac19ef",
+    "session-close.py": "54d66022e16c60b68df4d34c25a9ed389d2351271c7acbe8a8d2d6e7a5727e60",
+    "validate.py": "96f9e99cde1105c806e3bdb3244be3910faa11e966391da394228322bb8adfa1"
+  }
+}

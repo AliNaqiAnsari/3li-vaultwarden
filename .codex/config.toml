@@ -1,0 +1,7 @@
+# Codex project configuration — 3li-vaultwarden
+# Project-local hooks must be reviewed/trusted in Codex after installation or change.
+
+project_root_markers = [".ai", "AGENTS.md", ".git"]
+
+[features]
+hooks = true
