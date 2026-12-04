@@ -1,0 +1,30 @@
+{
+  "description": "Load and validate the AI Engineering Memory System.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "root=\"$(git rev-parse --show-toplevel 2>/dev/null)\" || root=\"\"; if [ -z \"$root\" ]; then d=\"$PWD\"; while [ \"$d\" != \"/\" ] && { [ ! -d \"$d/.ai\" ] || [ ! -f \"$d/.codex/hooks.json\" ]; }; do d=\"$(dirname \"$d\")\"; done; root=\"$d\"; fi; [ -f \"$root/scripts/ai-memory/hook-session-start.py\" ] || { echo \"AI memory SessionStart hook is missing under $root\" >&2; exit 1; }; exec python3 \"$root/scripts/ai-memory/hook-session-start.py\"",
+            "statusMessage": "Loading repository memory",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "root=\"$(git rev-parse --show-toplevel 2>/dev/null)\" || root=\"\"; if [ -z \"$root\" ]; then d=\"$PWD\"; while [ \"$d\" != \"/\" ] && { [ ! -d \"$d/.ai\" ] || [ ! -f \"$d/.codex/hooks.json\" ]; }; do d=\"$(dirname \"$d\")\"; done; root=\"$d\"; fi; [ -f \"$root/scripts/ai-memory/hook-stop.py\" ] || { echo \"AI memory Stop hook is missing under $root\" >&2; exit 1; }; exec python3 \"$root/scripts/ai-memory/hook-stop.py\"",
+            "statusMessage": "Validating repository memory",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

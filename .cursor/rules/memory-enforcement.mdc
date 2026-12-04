@@ -1,0 +1,40 @@
+---
+description: Memory system enforcement for 3li-vaultwarden
+alwaysApply: true
+---
+
+# 3li-vaultwarden — Memory Enforcement (Cursor)
+
+This rule binds Cursor to the same AI Engineering Memory System as Claude Code and Codex.
+**Do not remove or shorten this file.**
+
+## BEFORE YOU DO ANYTHING — read these in order
+
+1. `AGENTS.md` at the project root
+2. `.ai/SESSION_HANDOFF.md`
+3. `.ai/CURRENT_WORK.md`
+4. `.ai/PROJECT_STATE.md`
+5. `.ai/STANDARDS_REGISTRY.md`
+6. `.ai/knowledge/KNOWN_GOTCHAS.md`
+7. `.ai/knowledge/CRITICAL_LEARNINGS.md`
+
+## BEFORE YOU STOP
+
+1. Update `.ai/SESSION_HANDOFF.md` and append `_Last updated: YYYY-MM-DD_`
+2. Update `.ai/CURRENT_WORK.md` if in-flight work changed
+3. Update `.ai/PROJECT_STATE.md` if live/production state changed
+4. Move verified tasks from `.ai/tasks/active/` to `.ai/tasks/completed/`
+5. Run `python3 scripts/ai-memory/validate.py --require-installed`
+
+## YOU MAY NOT CLAIM DONE WHILE
+
+- the validator exits non-zero
+- SESSION_HANDOFF.md was not updated this session
+- an active task file is missing Task ID, Status, Agent, or Objective
+- a completed task is still in `tasks/active/`
+
+## HARD RULES
+
+- Never store secret values — names and purpose only
+- Never invent architecture, commands, or history
+- The repository is the memory — if it is not written down, the next agent will not know it
